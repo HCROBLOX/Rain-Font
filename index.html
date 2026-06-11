@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang=vi>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Rain Fonts Pro V2</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;background:#050b18;color:#fff;padding:20px}body:after,body:before{content:'';position:fixed;border-radius:50%;filter:blur(120px);z-index:-1}body:before{width:320px;height:320px;background:#00bfff;top:-100px;left:-100px}body:after{width:320px;height:320px;background:#0ff;bottom:-100px;right:-100px;opacity:.5}.wrap{max-width:1100px;margin:auto}h1{text-align:center;text-shadow:0 0 20px #00bfff;margin-bottom:15px}.card{background:rgba(255,255,255,.05);border:1px solid rgba(0,191,255,.25);border-radius:18px;padding:18px;margin-top:15px}input,textarea{width:100%;padding:12px;background:rgba(255,255,255,.05);border:1px solid rgba(0,191,255,.25);border-radius:10px;color:#fff}.result{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:10px;border:1px solid rgba(0,191,255,.2);border-radius:12px}.result span{word-break:break-all}button{padding:10px 14px;border:none;border-radius:10px;background:linear-gradient(90deg,#009dff,#0ff);color:#fff;cursor:pointer}.top{display:flex;gap:10px;margin-top:10px}.count{color:#8ddfff}</style>
+</head>
+<body>
+<div class=wrap>
+<h1>𖤐 RainFontsPro V2 𖤐</h1>
+<div class=card>
+<textarea id=text placeholder="Nhập văn bản..."></textarea>
+<div class=top>
+<button onclick=copyAll()>Copy All</button>
+</div>
+</div>
+<div class=card>
+<input id=search placeholder="Tìm font..." oninput=filterResults()>
+<p class=count id=count>0 kết quả</p>
+<div id=results></div>
+</div>
+</div>
+<script>const results=document.getElementById("results"),normal="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",fonts={Bold:"𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳",Italic:"𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛",Double:"𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫",Circle:"ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ",Mono:"𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣",Wide:"ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ",Small:"ABCDEFGHIJKLMNOPQRSTUVWXYZᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀѕᴛᴜᴠᴡxʏᴢ"};function convert(t,e){const n=Array.from(normal),o=Array.from(e);return Array.from(t).map((t=>{let e=n.indexOf(t);return e>-1?o[e]:t})).join("")}function add(t){const e=document.createElement("div");e.className="result",e.innerHTML=`<span>${t}</span><button>Copy</button>`,e.querySelector("button").onclick=()=>navigator.clipboard.writeText(t),results.appendChild(e)}function generate(){const t=text.value.trim();results.innerHTML="",t?(Object.values(fonts).forEach((e=>add(convert(t,e)))),[`☬ ${t} ☬`,`✦ ${t} ✦`,`𖤐 ${t} 𖤐`,`❖ ${t} ❖`,`⟡ ${t} ⟡`,`꧁ ${t} ꧂`,`༺ ${t} ༻`,`亗 ${t} 亗`,`♱ ${t} ♱`,`☾ ${t} ☽`,`⌬ ${t} ⌬`,`⊹ ${t} ⊹`,`⚘ ${t} ⚘`,`𖣂 ${t} 𖣂`,`『 ${t} 』`,`【 ${t} 】`,`《 ${t} 》`,`ᯓ★ ${t} ★ᯓ`,`𓆩 ${t} 𓆪`,`༒ ${t} ༒`].forEach(add),count.textContent=results.children.length+" kết quả"):count.textContent="0 kết quả"}function copyAll(){let t=[...document.querySelectorAll(".result span")].map((t=>t.textContent)).join("\n");navigator.clipboard.writeText(t)}function filterResults(){const t=search.value.toLowerCase();document.querySelectorAll(".result").forEach((e=>{e.style.display=e.innerText.toLowerCase().includes(t)?"flex":"none"}))}text.addEventListener("input",generate)</script>
+</body>
+  </html>
